@@ -1,0 +1,13 @@
+﻿target/
+.idea/
+*.iml
+.DS_Store
+.jqwik-database
+
+# TLA+ Toolbox / TLC generated
+tla/states/
+tla/*_TTrace_*
+tla/*.toolbox/*/MC.out
+tla/*.toolbox/*/MC_TE.out
+tla/*.toolbox/*/*.pmap
+tla/*.toolbox/*_SnapShot_*.launch
