@@ -16,7 +16,7 @@ public class Index {
 
         Region(int regionId, int[] center) {
             this.regionId = regionId;
-            this.center = center;
+            this.center = center.clone();
         }
 
         public int getRegionId() {
@@ -24,11 +24,11 @@ public class Index {
         }
 
         public int[] getCenter() {
-            return center;
+            return center.clone();
         }
 
         public List<Integer> getItemIds() {
-            return itemIds;
+            return List.copyOf(itemIds);
         }
 
         public int distanceTo(int[] query) {
@@ -62,7 +62,7 @@ public class Index {
                 }
             }
             itemRegion.put(item.getId(), bestRegion);
-            regions.get(bestRegion - 1).getItemIds().add(item.getId());
+            regions.get(bestRegion - 1).itemIds.add(item.getId());
         }
     }
 
@@ -71,7 +71,7 @@ public class Index {
     }
 
     public List<Region> getRegions() {
-        return regions;
+        return List.copyOf(regions);
     }
 
     public int getRegionOf(int itemId) {
@@ -101,6 +101,7 @@ public class Index {
         return seen.size() == catalog.size();
     }
 
+    /** Returns up to nprobe regions closest to the query. */
     public List<Region> probe(int[] query, int nprobe) {
         List<Region> ordered = new ArrayList<>(regions);
         ordered.sort((a, b) -> Integer.compare(a.distanceTo(query), b.distanceTo(query)));

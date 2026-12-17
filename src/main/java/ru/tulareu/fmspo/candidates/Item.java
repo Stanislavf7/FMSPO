@@ -7,7 +7,7 @@ public class Item {
 
     public Item(int id, int[] features) {
         this.id = id;
-        this.features = features;
+        this.features = features.clone();
     }
 
     public int getId() {
@@ -15,7 +15,7 @@ public class Item {
     }
 
     public int[] getFeatures() {
-        return features;
+        return features.clone();
     }
 
     /** Squared Euclidean distance (integer, deterministic). */

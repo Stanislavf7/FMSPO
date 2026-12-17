@@ -1,4 +1,4 @@
-package ru.tulareu.fmspo.candidates;
+﻿package ru.tulareu.fmspo.candidates;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -41,7 +41,8 @@ public class CandidateSelector {
             }
         }
 
-        unique.sort(Comparator.comparingInt(i -> i.distanceTo(query.getFeatures())));
+        final int[] queryFeatures = query.getFeatures();
+        unique.sort(Comparator.comparingInt(i -> i.distanceTo(queryFeatures)));
 
         List<Item> result = new ArrayList<>();
         Map<Integer, Integer> quotaUsage = new LinkedHashMap<>();
